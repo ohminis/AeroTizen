@@ -25,6 +25,19 @@
     grid-template-columns: repeat(var(--home-dock-columns, 6), var(--app-card-size));
     grid-row-gap: var(--aura-dock-row-gap);
     margin-top: 0;
+
+    /*
+     * Chromium 63 clips a composited card's content to its rounded corners without anti-aliasing, which leaves a
+     * stepped circle on the TV. A radial mask fades the artwork over its last pixels instead, so the hard clip falls
+     * where nothing is drawn. The card itself stays unmasked to keep its focus ring, and its fill moves into the masked
+     * artwork so no grey rim shows at the edge.
+     */
+    --app-background: transparent;
+
+    [data-app-artwork-kind] {
+      background: var(--app-placeholder-surface);
+      mask-image: radial-gradient(circle closest-side, #000 97.5%, transparent 100%);
+    }
   }
 }
 
