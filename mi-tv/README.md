@@ -7,20 +7,20 @@ y con [`CLAUDE.md`](../CLAUDE.md).
 ## Estado actual
 
 - Tele: Samsung UN50DU7000 (2024), Tizen 9.0. Navegador del launcher: Chromium 63.
-- En la tele: **rama `mi-tv`** (diseño Ominis) instalada el 6/12/2026 como `DclHome001.Home`, sobre AeroTizen
-  3.5.0. Para usarlo: engranaje → Apariencia → Ominis. `tv.ps1 official` vuelve a la versión oficial.
+- En la tele: **rama `mi-tv`** (Ominis y Ominis Noir) instalada el 6/12/2026 como `DclHome001.Home`, sobre
+  AeroTizen 3.5.0. Se eligen en engranaje → Apariencia, o con el botón ☀/☾. `tv.ps1 official` vuelve a la oficial.
 - **Native Home aplicado:** el botón Home y el encendido abren AeroTizen.
 - No se usó `debloat` ni `root`, y no se deben usar (no tienen vuelta atrás documentada).
 
 ## Ramas
 
-| Rama           | Qué tiene                                                                                                                                                                                                                     | Estado                               |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `main`         | Copia exacta de `helalaou/AeroTizen`                                                                                                                                                                                          | Solo se actualiza desde `upstream`   |
-| `mi-tv`        | Diseño de inicio **Ominis** (id interno `standby`): hora grande al centro, fecha y clima debajo, dock de apps abajo y encabezado que se oculta tras 8 s sin usar el control                                                   | Lista para probar en la tele         |
-| `mi-tv-reposo` | Sale de `mi-tv`. Diseño **Ominis Noir** (id `rest`): fondo negro con solo reloj y clima; al tocar el control aparecen las opciones (solo engranaje y botón ☀/☾ para alternar con Ominis; sin atajo a Samsung ni ícono de red) | Experimento, para lanzar como mejora |
+| Rama           | Qué tiene                                                                                                                                                                                                                                                          | Estado                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| `main`         | Copia exacta de `helalaou/AeroTizen`                                                                                                                                                                                                                               | Solo se actualiza desde `upstream` |
+| `mi-tv`        | Diseños **Ominis** (id `standby`: hora grande, fecha y clima, dock de apps) y **Ominis Noir** (id `rest`: fondo negro con solo reloj y clima hasta tocar el control). En ambos el encabezado se oculta tras 8 s y solo muestra engranaje y botón ☀/☾ para alternar | Instalada en la tele               |
+| `mi-tv-reposo` | Iteración de Ominis Noir, ya integrada a `mi-tv`                                                                                                                                                                                                                   | Integrada (se puede borrar)        |
 
-Para lanzar una mejora: `git switch mi-tv; git merge mi-tv-reposo; git push`.
+Para lanzar una mejora: `git switch mi-tv; git merge <rama-de-mejora>; git push`.
 
 ## Flujo de trabajo
 
@@ -41,7 +41,7 @@ navegador, así que un navegador nuevo arranca en el diseño Estándar.
 
 ## Ideas pendientes
 
-- Confirmar Ominis en la tele real (instalado; falta revisarlo con el control) y probar Ominis Noir.
+- Probar Ominis Noir en la tele real (sobre todo el fondo negro y los 8 s de inactividad).
 - Fondo propio de Reposo: hoy es negro; más adelante, otros fondos.
 - Tipografía: el reloj ya pide `SamsungOne`, que la tele trae instalada; en la PC se ve con una fuente de
   reemplazo. Si se quiere la misma letra en la demo, habría que conseguir una fuente con licencia libre y
@@ -53,6 +53,7 @@ navegador, así que un navegador nuevo arranca en el diseño Estándar.
 - **Fork público** (`ohminis/AeroTizen`), con `upstream` apuntando al original para traer mejoras.
 - **Ominis como diseño de inicio nuevo**, no como tema: así se elige en Apariencia y convive con Estándar y Cinema.
 - **El reloj grande vuelve al encabezado** al bajar a las entradas HDMI, para no tapar el dock.
+- **Sin atajo a Samsung Home ni ícono de red** en Ominis y Ominis Noir: el home de Samsung queda en Estándar y Cinema.
 - **Ominis Noir en rama aparte**, para probarlo sin frenar Ominis. Las ramas de mejora son iteraciones: al lanzarlas se integran a `mi-tv` (merge), no quedan como versiones paralelas.
 - **Nombres:** Ominis (antes StandBy/Ohm) y Ominis Noir; los ids internos siguen siendo `standby` y `rest`.
 

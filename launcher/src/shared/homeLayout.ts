@@ -59,7 +59,7 @@ const homeLayouts = {
     main: ["apps"],
     restWhenIdle: false,
     scroll: "native",
-    shortcuts: "all",
+    shortcuts: "essential",
     toggleTo: "rest",
   },
   rest: {
