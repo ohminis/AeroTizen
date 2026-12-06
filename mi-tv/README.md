@@ -14,11 +14,11 @@ y con [`CLAUDE.md`](../CLAUDE.md).
 
 ## Ramas
 
-| Rama | Qué tiene | Estado |
-|---|---|---|
-| `main` | Copia exacta de `helalaou/AeroTizen` | Solo se actualiza desde `upstream` |
-| `mi-tv` | Diseño de inicio **Ohm** (id interno `standby`): hora grande al centro, fecha y clima debajo, dock de apps abajo y encabezado que se oculta tras 8 s sin usar el control | Lista para probar en la tele |
-| `mi-tv-reposo` | Sale de `mi-tv`. Modo **Reposo** (C): fondo negro con solo reloj y clima; al tocar el control aparecen las opciones y un botón para alternar entre Reposo y Ohm | Experimento, para lanzar como mejora |
+| Rama           | Qué tiene                                                                                                                                                                | Estado                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| `main`         | Copia exacta de `helalaou/AeroTizen`                                                                                                                                     | Solo se actualiza desde `upstream`   |
+| `mi-tv`        | Diseño de inicio **Ohm** (id interno `standby`): hora grande al centro, fecha y clima debajo, dock de apps abajo y encabezado que se oculta tras 8 s sin usar el control | Lista para probar en la tele         |
+| `mi-tv-reposo` | Sale de `mi-tv`. Modo **Reposo** (C): fondo negro con solo reloj y clima; al tocar el control aparecen las opciones y un botón para alternar entre Reposo y Ohm          | Experimento, para lanzar como mejora |
 
 Para lanzar una mejora: `git switch mi-tv; git merge mi-tv-reposo; git push`.
 
@@ -60,11 +60,11 @@ navegador, así que un navegador nuevo arranca en el diseño Estándar.
 Todo vive en `%USERPROFILE%\.config\aerotizen\` y hay una copia privada en Google Drive
 (carpeta "AeroTizen - Privado"):
 
-| Carpeta | Qué es |
-|---|---|
-| `cli-3.2.2\aerotizen.exe` | El programa de AeroTizen |
-| `certs\` | Certificados de firma de Samsung (necesarios para actualizar el launcher) |
-| `backups\` | Copia del Home original y registro de cada cambio |
+| Carpeta                   | Qué es                                                                    |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `cli-3.2.2\aerotizen.exe` | El programa de AeroTizen                                                  |
+| `certs\`                  | Certificados de firma de Samsung (necesarios para actualizar el launcher) |
+| `backups\`                | Copia del Home original y registro de cada cambio                         |
 
 > No borres `certs\` ni `backups\`: sin ellos no se puede actualizar el launcher ni restaurar el Home de Samsung.
 
