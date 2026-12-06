@@ -24,6 +24,8 @@ export interface HomeState {
   readonly appsEndOffset: number;
   readonly continueOffset: number;
   readonly draft: readonly string[] | null;
+  // True when the remote has been still for a while; StandBy hides Home chrome then.
+  readonly idle: boolean;
   readonly menu: Readonly<{ id: string }> | null;
   readonly moving: string | null;
   readonly page: Page;

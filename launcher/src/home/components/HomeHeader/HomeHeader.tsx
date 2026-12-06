@@ -19,15 +19,20 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
   const { unread } = useStore(env.updates);
   const settings = useStore(env.settings);
   const inputFocused = useStoreSelector(env.state, (state) => state.selected.startsWith(INPUT_KEY_PREFIX));
+  const idle = useStoreSelector(env.state, (state) => state.idle);
   const settingsTitle = t(unread ? "settings.about.homeNotice" : "common.settings");
+  const standby = page === "home" && settings.homeLayout === "standby";
   // StandBy stages a large clock over Home; it returns to the header once the inputs rail scrolls into view.
-  const clockStaged = page === "home" && settings.homeLayout === "standby" && !inputFocused;
+  const clockStaged = standby && !inputFocused;
+  // StandBy fades the header controls out while the remote is idle; the staged clock stays.
+  const chromeHidden = standby && idle;
   return (
     <header
       class={styles.header}
       data-home-header
       data-expanded={settings.clockLayout === "custom" ? "true" : "false"}
       data-clock-position={settings.clockPosition}
+      data-chrome={chromeHidden ? "hidden" : "shown"}
       aria-hidden={!active}
     >
       <div class={styles.shortcuts} data-header-shortcuts>

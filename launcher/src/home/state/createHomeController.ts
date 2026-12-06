@@ -14,6 +14,7 @@ const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "apps-tab", "gear", "samsung-home-s
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;
 const APPS_END_CLEARANCE = 16;
+const HOME_IDLE_AFTER_MS = 8000;
 const HOME_MENU_CHOICES = [
   { action: "move", label: "home.move" },
   { action: "remove", label: "home.removeFromHome" },
@@ -136,9 +137,27 @@ export const createHomeController = (
     appOffset: 0,
     moving: null,
     draft: null,
+    idle: true,
     menu: null,
   });
   let timer: number | undefined;
+  let idleTimer: number | undefined;
+  // Any remote key wakes Home; it settles back to idle after a quiet period without menus or moves.
+  const scheduleIdle = () => {
+    window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(() => {
+      const { menu, moving } = state.getSnapshot();
+      if (menu || moving) {
+        scheduleIdle();
+        return;
+      }
+      update({ idle: true });
+    }, HOME_IDLE_AFTER_MS);
+  };
+  const wake = () => {
+    update({ idle: false });
+    scheduleIdle();
+  };
   let enterDown = false;
   let started = false;
   let navigated = false;
@@ -493,6 +512,7 @@ export const createHomeController = (
     onCancel: cancelPress,
     handle({ code, nativeEvent, phase }) {
       if (phase === "down") {
+        wake();
         keydown(code, nativeEvent);
       } else {
         keyup(code);

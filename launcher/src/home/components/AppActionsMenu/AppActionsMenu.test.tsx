@@ -32,6 +32,7 @@ const harness = () => {
     menu: null,
     moving: null,
     draft: null,
+    idle: false,
     appOffset: 0,
     appsEndOffset: 0,
     continueOffset: 0,

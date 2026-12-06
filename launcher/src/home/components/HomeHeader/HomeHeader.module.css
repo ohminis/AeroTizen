@@ -60,6 +60,17 @@
   }
 }
 
+.shortcuts,
+.tabs {
+  transition: opacity var(--motion-duration-chrome) ease-out;
+}
+
+/* Kept flat: a nested selector list compiles to :is(), which Chromium 63 lacks. */
+[data-chrome="hidden"] > .shortcuts,
+[data-chrome="hidden"] > .tabs {
+  opacity: 0;
+}
+
 .shortcuts {
   display: flex;
   flex: 1 1 0;
