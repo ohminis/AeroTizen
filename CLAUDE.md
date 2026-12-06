@@ -37,7 +37,7 @@ Leé antes de cambiar nada:
 
 ## Dónde está cada cosa (lo que tocamos)
 
-- Diseños de inicio: `launcher/src/home/layouts/` (Ohm = `StandbyLayout/`).
+- Diseños de inicio: `launcher/src/home/layouts/` (Ominis = `StandbyLayout/`).
 - Reloj y sus variantes: `launcher/src/status/Clock/`; ubicación del reloj: `status/HeaderStatus/`.
 - Encabezado (atajos, pestañas, ocultamiento): `launcher/src/home/components/HomeHeader/`.
 - Estado de Home (foco, inactividad `idle`): `launcher/src/home/state/createHomeController.ts`.
