@@ -1,4 +1,5 @@
 import { getAppGridColumns } from "../../shared/apps/appCardSizes";
+import type { HomeLayoutDefinition } from "../../shared/homeLayout";
 import { getHomeLayout, usesHomeAppRail } from "../../shared/homeLayout";
 import { createInputScope } from "../../shared/input/createInputScope";
 import { focusControl } from "../../shared/navigation/focusControl";
@@ -8,8 +9,7 @@ import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types"
 
 import { revealHorizontalItem } from "./horizontalScroll";
 
-const HEADER_KEYS = ["gear", "samsung-home-shortcut", "home-tab", "apps-tab"] as const;
-const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "apps-tab", "gear", "samsung-home-shortcut"] as const;
+const TAB_KEYS = ["home-tab", "apps-tab"] as const;
 // Reserve 16px for the focus outline beyond the 112px top and 80px bottom fades.
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;
@@ -26,14 +26,14 @@ const APP_MENU_CHOICES = {
 
 type Rows = readonly (readonly string[])[];
 
-// The layout toggle follows the Samsung Home shortcut when the layout offers one.
-const getHeaderKeys = (clockFirst: boolean, layoutToggle: boolean): readonly string[] => {
-  const keys = clockFirst ? CLOCK_FIRST_HEADER_KEYS : HEADER_KEYS;
-  if (!layoutToggle) {
-    return keys;
-  }
-  const after = keys.indexOf("samsung-home-shortcut") + 1;
-  return [...keys.slice(0, after), LAYOUT_TOGGLE_KEY, ...keys.slice(after)];
+// Matches the header's rendered shortcuts: Settings, then the Samsung Home shortcut and the layout toggle when shown.
+const getHeaderKeys = (clockFirst: boolean, layout: HomeLayoutDefinition): readonly string[] => {
+  const shortcuts = [
+    "gear",
+    ...(layout.shortcuts === "all" ? ["samsung-home-shortcut"] : []),
+    ...(layout.toggleTo ? [LAYOUT_TOGGLE_KEY] : []),
+  ];
+  return clockFirst ? [...TAB_KEYS, ...shortcuts] : [...shortcuts, ...TAB_KEYS];
 };
 
 const getSelectedKey = (rows: Rows, selected: string, started: boolean) => {
@@ -223,7 +223,7 @@ export const createHomeController = (
     );
     const clockFirst = preferences.clockPosition === "start";
     const layout = getHomeLayout(preferences.homeLayout);
-    const allRows: (readonly string[])[] = [getHeaderKeys(clockFirst, layout.toggleTo !== null)];
+    const allRows: (readonly string[])[] = [getHeaderKeys(clockFirst, layout)];
     if (page === "apps") {
       allRows.push(...appRows);
       if (appKeys.length) {

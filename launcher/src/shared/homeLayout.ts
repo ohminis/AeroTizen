@@ -17,6 +17,8 @@ export interface HomeLayoutDefinition {
   // While idle, only the clock and weather remain over a plain backdrop; the first key just wakes Home.
   readonly restWhenIdle: boolean;
   readonly scroll: "offset" | "native";
+  // "essential" keeps only Settings and the layout toggle in the header; "all" adds the Samsung Home shortcut and network status.
+  readonly shortcuts: "all" | "essential";
   readonly toggleTo: ClockStageLayoutId | null;
 }
 
@@ -31,6 +33,7 @@ const homeLayouts = {
     main: ["apps", "continueWatching", "inputs"],
     restWhenIdle: false,
     scroll: "offset",
+    shortcuts: "all",
     toggleTo: null,
   },
   cinema: {
@@ -43,6 +46,7 @@ const homeLayouts = {
     main: ["continueWatching"],
     restWhenIdle: false,
     scroll: "native",
+    shortcuts: "all",
     toggleTo: null,
   },
   standby: {
@@ -55,6 +59,7 @@ const homeLayouts = {
     main: ["apps"],
     restWhenIdle: false,
     scroll: "native",
+    shortcuts: "all",
     toggleTo: "rest",
   },
   rest: {
@@ -67,6 +72,7 @@ const homeLayouts = {
     main: ["apps"],
     restWhenIdle: true,
     scroll: "native",
+    shortcuts: "essential",
     toggleTo: "standby",
   },
 } as const satisfies Readonly<Record<string, HomeLayoutDefinition>>;

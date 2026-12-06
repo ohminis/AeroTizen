@@ -50,15 +50,17 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
           <Icon icon={Settings} />
           {unread && <span class={styles.notice} data-home-update-notice aria-hidden="true" />}
         </HomeControl>
-        <HomeControl
-          env={env}
-          id="samsung-home-shortcut"
-          controlKey="samsung-home-shortcut"
-          className={styles.shortcut + " " + styles.nativeShortcut}
-          title={t("common.samsungHome")}
-        >
-          <Icon icon={House} />
-        </HomeControl>
+        {layout.shortcuts === "all" && (
+          <HomeControl
+            env={env}
+            id="samsung-home-shortcut"
+            controlKey="samsung-home-shortcut"
+            className={styles.shortcut + " " + styles.nativeShortcut}
+            title={t("common.samsungHome")}
+          >
+            <Icon icon={House} />
+          </HomeControl>
+        )}
         {layout.toggleTo && (
           <HomeControl
             env={env}
@@ -71,7 +73,7 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
             <Icon icon={layout.toggleTo === "rest" ? Moon : Sun} />
           </HomeControl>
         )}
-        <NetworkStatus status={env.status} />
+        {layout.shortcuts === "all" && <NetworkStatus status={env.status} />}
       </div>
       <nav class={styles.tabs} data-header-tabs aria-label={t("home.views")}>
         <HeaderFocusIndicator env={env} group="tabs" theme={settings.theme} />
