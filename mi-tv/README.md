@@ -1,17 +1,64 @@
-# Mi tele: instalación y cómo volver atrás
+# Mi tele: estado, flujo de trabajo y cómo volver atrás
 
-Notas propias sobre este fork de [AeroTizen](https://github.com/helalaou/AeroTizen).
+Notas propias sobre este fork de [AeroTizen](https://github.com/helalaou/AeroTizen). Este archivo es la
+fuente de verdad del proyecto: quien retome el trabajo (persona o agente) debería poder seguir solo con esto
+y con [`CLAUDE.md`](../CLAUDE.md).
 
 ## Estado actual
 
-- Tele: Samsung UN50DU7000 (2024), Tizen 9.0.
-- Launcher AeroTizen 3.5.0 instalado como `DclHome001.Home`.
+- Tele: Samsung UN50DU7000 (2024), Tizen 9.0. Navegador del launcher: Chromium 63.
+- En la tele: launcher AeroTizen **oficial 3.5.0** instalado como `DclHome001.Home`.
+  Las versiones propias de abajo **todavía no se instalaron**.
 - **Native Home aplicado:** el botón Home y el encendido abren AeroTizen.
-- No se usó `debloat` ni `root`.
+- No se usó `debloat` ni `root`, y no se deben usar (no tienen vuelta atrás documentada).
+
+## Ramas
+
+| Rama | Qué tiene | Estado |
+|---|---|---|
+| `main` | Copia exacta de `helalaou/AeroTizen` | Solo se actualiza desde `upstream` |
+| `mi-tv` | Diseño de inicio **Ohm** (id interno `standby`): hora grande al centro, fecha y clima debajo, dock de apps abajo y encabezado que se oculta tras 8 s sin usar el control | Lista para probar en la tele |
+| `mi-tv-reposo` | Sale de `mi-tv`. Modo **Reposo** (C): fondo negro con solo reloj y clima; al tocar el control aparecen las opciones y un botón para alternar entre Reposo y Ohm | Experimento, para lanzar como mejora |
+
+Para lanzar una mejora: `git switch mi-tv; git merge mi-tv-reposo; git push`.
+
+## Flujo de trabajo
+
+Todo pasa por [`tv.ps1`](tv.ps1). La IP de la tele se toma de `-Ip`, de `$env:AEROTIZEN_TV_IP` o del
+archivo `mi-tv\.tv-ip` (excluido de git; crealo con la IP en una línea).
+
+```powershell
+.\mi-tv\tv.ps1 preview        # demo escalada en http://localhost:8021/demo/
+.\mi-tv\tv.ps1 check          # tipos, lint, tests y build
+.\mi-tv\tv.ps1 install        # compila e instala mi versión en la tele
+.\mi-tv\tv.ps1 official       # vuelve al launcher oficial
+.\mi-tv\tv.ps1 status         # estado de la tele y del Home
+.\mi-tv\tv.ps1 home-restore   # vista previa de volver al Home de Samsung (-Yes para aplicar)
+```
+
+En la demo, el diseño se elige en el engranaje → **Apariencia**. La demo recuerda los ajustes en el
+navegador, así que un navegador nuevo arranca en el diseño Estándar.
+
+## Ideas pendientes
+
+- Probar Ohm y Reposo en la tele real (por ahora solo se vieron en el navegador a 1920×1080).
+- Fondo propio de Reposo: hoy es negro; más adelante, otros fondos.
+- Tipografía: el reloj ya pide `SamsungOne`, que la tele trae instalada; en la PC se ve con una fuente de
+  reemplazo. Si se quiere la misma letra en la demo, habría que conseguir una fuente con licencia libre y
+  sumarla en `launcher/fonts/` (ver `docs/styles.md`).
+
+## Historial de decisiones
+
+- **AeroTizen en lugar de un launcher desde cero:** ya resuelve Native Home sin root en modelos 2024.
+- **Fork público** (`ohminis/AeroTizen`), con `upstream` apuntando al original para traer mejoras.
+- **Ohm como diseño de inicio nuevo**, no como tema: así se elige en Apariencia y convive con Estándar y Cinema.
+- **El reloj grande vuelve al encabezado** al bajar a las entradas HDMI, para no tapar el dock.
+- **Reposo en rama aparte**, para probarlo sin frenar Ohm.
 
 ## Archivos importantes en la PC (fuera de este repo, no subir)
 
-Todo vive en `%USERPROFILE%\.config\aerotizen\`:
+Todo vive en `%USERPROFILE%\.config\aerotizen\` y hay una copia privada en Google Drive
+(carpeta "AeroTizen - Privado"):
 
 | Carpeta | Qué es |
 |---|---|
@@ -21,29 +68,16 @@ Todo vive en `%USERPROFILE%\.config\aerotizen\`:
 
 > No borres `certs\` ni `backups\`: sin ellos no se puede actualizar el launcher ni restaurar el Home de Samsung.
 
-En los comandos de abajo, `TV_IP` es la IP de la tele en la red local.
-
 ## Volver atrás
 
-1. Restaurar el Home de Samsung (primero muestra una vista previa y después aplica):
-   ```powershell
-   & "$env:USERPROFILE\.config\aerotizen\cli-3.2.2\aerotizen.exe" --tv TV_IP home restore
-   & "$env:USERPROFILE\.config\aerotizen\cli-3.2.2\aerotizen.exe" --tv TV_IP home restore --yes
-   ```
-2. Desenchufar la tele 60 segundos y comprobar que Home abre el home de Samsung.
-3. Opcional, desinstalar el launcher:
+1. Volver al launcher oficial: `.\mi-tv\tv.ps1 official`.
+2. Restaurar el Home de Samsung: `.\mi-tv\tv.ps1 home-restore` (vista previa), después con `-Yes`.
+3. Desenchufar la tele 60 segundos y comprobar que Home abre el home de Samsung.
+4. Opcional, desinstalar el launcher:
    ```powershell
    & "$env:USERPROFILE\.config\aerotizen\cli-3.2.2\aerotizen.exe" --tv TV_IP uninstall launcher
    ```
-4. Opcional, desactivar el Modo desarrollador: en la tele, Apps → `12345` → Desactivado.
-
-## Instalar mi versión del launcher
-
-Los cambios propios están en la rama `mi-tv`. Se instalan con el mismo ID, así Native Home sigue funcionando:
-
-```powershell
-& "$env:USERPROFILE\.config\aerotizen\cli-3.2.2\aerotizen.exe" --tv TV_IP install .\launcher
-```
+5. Opcional, desactivar el Modo desarrollador: en la tele, Apps → `12345` → Desactivado.
 
 `update launcher` reinstala la versión oficial y **pisa los cambios propios**.
 
@@ -57,4 +91,6 @@ git switch mi-tv; git merge main
 
 ## tvkeys.ps1
 
-Script para mandar teclas a la tele por la red (`.\mi-tv\tvkeys.ps1 -Ip TV_IP -Keys KEY_HOME`). En la prueba la tele aceptó la conexión pero nunca mostró el aviso de permiso, así que no llegó a funcionar. El permiso se guarda en `tv-token.txt`, que está excluido de git.
+Script para mandar teclas a la tele por la red (`.\mi-tv\tvkeys.ps1 -Ip TV_IP -Keys KEY_HOME`). En la prueba
+la tele aceptó la conexión pero nunca mostró el aviso de permiso, así que no llegó a funcionar. Para mandar
+teclas sí funciona `aerotizen key KEY_HOME`. El permiso se guarda en `tv-token.txt`, que está excluido de git.

@@ -32,3 +32,4 @@ mi-tv/tv-token.txt
 
 # Configuración local de Claude Code
 .claude/
+mi-tv/.tv-ip
