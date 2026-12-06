@@ -9,7 +9,7 @@ y con [`CLAUDE.md`](../CLAUDE.md).
 - Tele: Samsung UN50DU7000 (2024), Tizen 9.0. Navegador del launcher: Chromium 63.
 - En la tele: **rama `mi-tv-aura`** (Ominis, Ominis Noir y Ominis Aura) instalada el 6/12/2026 como
   `DclHome001.Home`, sobre AeroTizen 3.5.0, para probar los logos redondos. Se eligen en engranaje → Apariencia.
-  `tv.ps1 official` vuelve a la oficial; para volver a `mi-tv`: `git switch mi-tv; .\mi-tv	v.ps1 install`.
+  `tv.ps1 official` vuelve a la oficial; para volver a `mi-tv`: `git switch mi-tv; .\mi-tv\tv.ps1 install`.
 - **Native Home aplicado:** el botón Home y el encendido abren AeroTizen.
 - No se usó `debloat` ni `root`, y no se deben usar (no tienen vuelta atrás documentada).
 
