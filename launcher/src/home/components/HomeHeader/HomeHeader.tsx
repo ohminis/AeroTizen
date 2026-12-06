@@ -5,6 +5,7 @@ import { useTranslation } from "../../../shared/i18n/useTranslation";
 import { Icon } from "../../../shared/icons/Icon/Icon";
 import { HeaderStatus } from "../../../status/HeaderStatus/HeaderStatus";
 import { NetworkStatus } from "../../../status/NetworkStatus/NetworkStatus";
+import { INPUT_KEY_PREFIX } from "../../homeControls";
 import type { HomeEnvironment } from "../../types";
 import { HeaderFocusIndicator } from "../HeaderFocusIndicator/HeaderFocusIndicator";
 import { HomeControl } from "../HomeControl/HomeControl";
@@ -17,7 +18,10 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
   const active = useStoreSelector(env.state, (state) => state.active);
   const { unread } = useStore(env.updates);
   const settings = useStore(env.settings);
+  const inputFocused = useStoreSelector(env.state, (state) => state.selected.startsWith(INPUT_KEY_PREFIX));
   const settingsTitle = t(unread ? "settings.about.homeNotice" : "common.settings");
+  // StandBy stages a large clock over Home; it returns to the header once the inputs rail scrolls into view.
+  const clockStaged = page === "home" && settings.homeLayout === "standby" && !inputFocused;
   return (
     <header
       class={styles.header}
@@ -73,7 +77,7 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
           {t("home.allApps")}
         </HomeControl>
       </nav>
-      <HeaderStatus settings={env.settings} status={env.status} clock={env.runtime.clock} />
+      <HeaderStatus settings={env.settings} status={env.status} clock={env.runtime.clock} staged={clockStaged} />
     </header>
   );
 };

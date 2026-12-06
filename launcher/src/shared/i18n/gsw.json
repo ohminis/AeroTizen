@@ -252,6 +252,7 @@
   "appearance.launcherLayout": "Launcher-Layout",
   "appearance.standardLayout": "Standard",
   "appearance.cinemaLayout": "Kino",
+  "appearance.standbyLayout": "StandBy",
   "appearance.homeLayout": "App-Layout ufem Startbildschirm",
   "appearance.grid": "Raschter",
   "appearance.scroll": "Scrolle",

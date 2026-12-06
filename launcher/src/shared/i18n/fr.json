@@ -252,6 +252,7 @@
   "appearance.launcherLayout": "Disposition du lanceur",
   "appearance.standardLayout": "Standard",
   "appearance.cinemaLayout": "Cinéma",
+  "appearance.standbyLayout": "StandBy",
   "appearance.homeLayout": "Disposition des applications sur l’accueil",
   "appearance.grid": "Grille",
   "appearance.scroll": "Défilement",

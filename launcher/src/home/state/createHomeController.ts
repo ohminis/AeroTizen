@@ -3,7 +3,7 @@ import { getHomeLayout, usesHomeAppRail } from "../../shared/homeLayout";
 import { createInputScope } from "../../shared/input/createInputScope";
 import { focusControl } from "../../shared/navigation/focusControl";
 import { createStore } from "../../shared/state/createStore";
-import { ADD_APPS_KEY } from "../homeControls";
+import { ADD_APPS_KEY, INPUT_KEY_PREFIX } from "../homeControls";
 import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types";
 
 import { revealHorizontalItem } from "./horizontalScroll";
@@ -181,7 +181,7 @@ export const createHomeController = (
     }
     return null;
   };
-  const sourceKey = (source: { type: string; number?: number }) => "input:" + source.type + ":" + source.number;
+  const sourceKey = (source: { type: string; number?: number }) => INPUT_KEY_PREFIX + source.type + ":" + source.number;
   const rows = () => {
     const preferences = settings.getSnapshot();
     const { page } = state.getSnapshot();

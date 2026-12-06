@@ -18,7 +18,7 @@ const samples = [
   { format: "12", text: "오후 2:05", hour: "2", minute: "05", dayPeriod: "오후" },
 ] satisfies { format: TimeFormat; text: string; hour: string; minute: string; dayPeriod: string }[];
 
-const renderHeader = (defaults: Partial<SettingsDefaults>, sample = samples[0]) => {
+const renderHeader = (defaults: Partial<SettingsDefaults>, sample = samples[0], staged = false) => {
   const { format, text, hour, minute, dayPeriod } = sample;
   const status = createTestStatus(timestamp);
   const clock: ClockService = {
@@ -39,7 +39,9 @@ const renderHeader = (defaults: Partial<SettingsDefaults>, sample = samples[0]) 
     storage: { getItem: () => null, setItem: () => undefined },
     storageKey: "aerotizen.settings.test",
   });
-  const { container } = renderWithEnglish(<HeaderStatus settings={settings} status={status} clock={clock} />);
+  const { container } = renderWithEnglish(
+    <HeaderStatus settings={settings} status={status} clock={clock} staged={staged} />,
+  );
   return { clock, container, settings, status };
 };
 
@@ -53,6 +55,14 @@ test.each(samples)("keeps the localized time label and fields for $format-hour t
   expect(timeFields.getByText(hour).textContent).toBe(hour);
   expect(timeFields.getByText(minute).textContent).toBe(dayPeriod ? `${minute} ${dayPeriod}` : minute);
   expect(screen.getByText(date).hidden).toBe(false);
+});
+
+test("a staged status shows the StandBy clock whatever the saved clock layout", () => {
+  const { container } = renderHeader({ clockLayout: "classic", dateFormat: "iso" }, samples[0], true);
+
+  expect(container.querySelector("[data-header-status]")?.getAttribute("data-staged")).toBe("true");
+  expect(container.querySelector('[data-clock="expanded"]')?.getAttribute("data-clock-layout")).toBe("standby");
+  expect(container.querySelector("#time")).toBeNull();
 });
 
 test("hidden time and date do no formatting, and re-enabling them uses the current tick", async () => {

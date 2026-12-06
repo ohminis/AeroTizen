@@ -11,3 +11,13 @@
     -webkit-margin-start: 28px;
   }
 }
+
+/* The status keeps its share of the header row so the tabs stay centred. */
+.staged > [data-clock-container] {
+  position: absolute;
+  top: 250px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}

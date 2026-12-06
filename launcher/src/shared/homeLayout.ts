@@ -32,6 +32,15 @@ const homeLayouts = {
     main: ["continueWatching"],
     scroll: "native",
   },
+  standby: {
+    appArrangement: "scroll",
+    backdropLookup: false,
+    belowFold: ["inputs"],
+    dockInputsWhenSpaceAllows: false,
+    labelKey: "appearance.standbyLayout",
+    main: ["apps"],
+    scroll: "native",
+  },
 } as const satisfies Readonly<Record<string, HomeLayoutDefinition>>;
 
 export type HomeLayoutId = keyof typeof homeLayouts;

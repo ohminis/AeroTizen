@@ -252,6 +252,7 @@
   "appearance.launcherLayout": "Layout do iniciador",
   "appearance.standardLayout": "Padrão",
   "appearance.cinemaLayout": "Cinema",
+  "appearance.standbyLayout": "StandBy",
   "appearance.homeLayout": "Layout dos apps no início",
   "appearance.grid": "Grade",
   "appearance.scroll": "Rolagem",

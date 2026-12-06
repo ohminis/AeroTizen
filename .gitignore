@@ -29,3 +29,6 @@ tests/native-boot-probe/obj/
 
 # Permiso del control remoto de mi tele
 mi-tv/tv-token.txt
+
+# Configuración local de Claude Code
+.claude/
