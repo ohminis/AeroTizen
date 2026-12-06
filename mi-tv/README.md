@@ -7,8 +7,9 @@ y con [`CLAUDE.md`](../CLAUDE.md).
 ## Estado actual
 
 - Tele: Samsung UN50DU7000 (2024), Tizen 9.0. Navegador del launcher: Chromium 63.
-- En la tele: **rama `mi-tv`** (Ominis y Ominis Noir) instalada el 6/12/2026 como `DclHome001.Home`, sobre
-  AeroTizen 3.5.0. Se eligen en engranaje → Apariencia, o con el botón ☀/☾. `tv.ps1 official` vuelve a la oficial.
+- En la tele: **rama `mi-tv-aura`** (Ominis, Ominis Noir y Ominis Aura) instalada el 6/12/2026 como
+  `DclHome001.Home`, sobre AeroTizen 3.5.0, para probar los logos redondos. Se eligen en engranaje → Apariencia.
+  `tv.ps1 official` vuelve a la oficial; para volver a `mi-tv`: `git switch mi-tv; .\mi-tv	v.ps1 install`.
 - **Native Home aplicado:** el botón Home y el encendido abren AeroTizen.
 - No se usó `debloat` ni `root`, y no se deben usar (no tienen vuelta atrás documentada).
 
@@ -17,8 +18,8 @@ y con [`CLAUDE.md`](../CLAUDE.md).
 | Rama           | Qué tiene                                                                                                                                                                                                                                                                  | Estado                             |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | `main`         | Copia exacta de `helalaou/AeroTizen`                                                                                                                                                                                                                                       | Solo se actualiza desde `upstream` |
-| `mi-tv`        | Diseños **Ominis** (id `standby`: hora grande, fecha y clima, dock de apps) y **Ominis Noir** (id `rest`: fondo negro con solo reloj y clima hasta tocar el control). En ambos el encabezado se oculta tras 8 s y solo muestra engranaje y botón ☀/☾ para alternar         | Instalada en la tele               |
-| `mi-tv-aura`   | Diseño **Ominis Aura** (id `aura`): reloj arriba a la izquierda con la fecha sobre una franja, ajustes y Noir como íconos en una cápsula igual a la de las pestañas, y una fila de 6 íconos redondos abajo; si hay más apps, siguen en filas debajo, que aparecen al bajar | En desarrollo, sin instalar        |
+| `mi-tv`        | Diseños **Ominis** (id `standby`: hora grande, fecha y clima, dock de apps) y **Ominis Noir** (id `rest`: fondo negro con solo reloj y clima hasta tocar el control). En ambos el encabezado se oculta tras 8 s y solo muestra engranaje y botón ☀/☾ para alternar         | Lista; no es la instalada ahora    |
+| `mi-tv-aura`   | Diseño **Ominis Aura** (id `aura`): reloj arriba a la izquierda con la fecha sobre una franja, ajustes y Noir como íconos en una cápsula igual a la de las pestañas, y una fila de 6 íconos redondos abajo; si hay más apps, siguen en filas debajo, que aparecen al bajar | Instalada en la tele (prueba)      |
 | `mi-tv-reposo` | Iteración de Ominis Noir, ya integrada a `mi-tv`                                                                                                                                                                                                                           | Integrada (se puede borrar)        |
 
 Para lanzar una mejora: `git switch mi-tv; git merge <rama-de-mejora>; git push`.
