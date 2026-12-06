@@ -253,6 +253,8 @@
   "appearance.standardLayout": "Standard",
   "appearance.cinemaLayout": "Kino",
   "appearance.standbyLayout": "Ominis",
+  "appearance.restLayout": "Ominis Noir",
+  "home.toggleClockLayout": "Zwüsche Ominis und Ominis Noir wächsle",
   "appearance.homeLayout": "App-Layout ufem Startbildschirm",
   "appearance.grid": "Raschter",
   "appearance.scroll": "Scrolle",

@@ -1,11 +1,12 @@
-import { House, Settings } from "lucide-preact";
+import { House, Moon, Settings, Sun } from "lucide-preact";
 
+import { getHomeLayout } from "../../../shared/homeLayout";
 import { useStore, useStoreSelector } from "../../../shared/hooks/useStore";
 import { useTranslation } from "../../../shared/i18n/useTranslation";
 import { Icon } from "../../../shared/icons/Icon/Icon";
 import { HeaderStatus } from "../../../status/HeaderStatus/HeaderStatus";
 import { NetworkStatus } from "../../../status/NetworkStatus/NetworkStatus";
-import { INPUT_KEY_PREFIX } from "../../homeControls";
+import { INPUT_KEY_PREFIX, LAYOUT_TOGGLE_KEY } from "../../homeControls";
 import type { HomeEnvironment } from "../../types";
 import { HeaderFocusIndicator } from "../HeaderFocusIndicator/HeaderFocusIndicator";
 import { HomeControl } from "../HomeControl/HomeControl";
@@ -21,11 +22,12 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
   const inputFocused = useStoreSelector(env.state, (state) => state.selected.startsWith(INPUT_KEY_PREFIX));
   const idle = useStoreSelector(env.state, (state) => state.idle);
   const settingsTitle = t(unread ? "settings.about.homeNotice" : "common.settings");
-  const standby = page === "home" && settings.homeLayout === "standby";
-  // StandBy stages a large clock over Home; it returns to the header once the inputs rail scrolls into view.
-  const clockStaged = standby && !inputFocused;
-  // StandBy fades the header controls out while the remote is idle; the staged clock stays.
-  const chromeHidden = standby && idle;
+  const layout = getHomeLayout(settings.homeLayout);
+  const stage = page === "home" && layout.clockStage;
+  // Clock-first layouts stage a large clock over Home; it returns to the header once the inputs rail scrolls into view.
+  const clockStaged = stage && !inputFocused;
+  // They also fade the header controls out while the remote is idle; the staged clock stays.
+  const chromeHidden = stage && idle;
   return (
     <header
       class={styles.header}
@@ -48,16 +50,30 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
           <Icon icon={Settings} />
           {unread && <span class={styles.notice} data-home-update-notice aria-hidden="true" />}
         </HomeControl>
-        <HomeControl
-          env={env}
-          id="samsung-home-shortcut"
-          controlKey="samsung-home-shortcut"
-          className={styles.shortcut + " " + styles.nativeShortcut}
-          title={t("common.samsungHome")}
-        >
-          <Icon icon={House} />
-        </HomeControl>
-        <NetworkStatus status={env.status} />
+        {layout.shortcuts === "all" && (
+          <HomeControl
+            env={env}
+            id="samsung-home-shortcut"
+            controlKey="samsung-home-shortcut"
+            className={styles.shortcut + " " + styles.nativeShortcut}
+            title={t("common.samsungHome")}
+          >
+            <Icon icon={House} />
+          </HomeControl>
+        )}
+        {layout.toggleTo && (
+          <HomeControl
+            env={env}
+            id={LAYOUT_TOGGLE_KEY}
+            controlKey={LAYOUT_TOGGLE_KEY}
+            className={styles.shortcut}
+            preserveSelection
+            title={t("home.toggleClockLayout")}
+          >
+            <Icon icon={layout.toggleTo === "rest" ? Moon : Sun} />
+          </HomeControl>
+        )}
+        {layout.shortcuts === "all" && <NetworkStatus status={env.status} />}
       </div>
       <nav class={styles.tabs} data-header-tabs aria-label={t("home.views")}>
         <HeaderFocusIndicator env={env} group="tabs" theme={settings.theme} />

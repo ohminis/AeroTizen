@@ -253,6 +253,8 @@
   "appearance.standardLayout": "Standard",
   "appearance.cinemaLayout": "Cinéma",
   "appearance.standbyLayout": "Ominis",
+  "appearance.restLayout": "Ominis Noir",
+  "home.toggleClockLayout": "Basculer entre Ominis et Ominis Noir",
   "appearance.homeLayout": "Disposition des applications sur l’accueil",
   "appearance.grid": "Grille",
   "appearance.scroll": "Défilement",

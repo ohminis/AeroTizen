@@ -19,6 +19,30 @@
   }
 }
 
+.rest {
+  /* A stacking context keeps the black backdrop above the wallpaper and below Home content. */
+  z-index: 0;
+
+  &::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background: #000;
+  }
+
+  [data-home-viewport] {
+    transition: opacity var(--motion-duration-chrome) ease-out;
+  }
+
+  &[data-idle="true"] [data-home-viewport] {
+    opacity: 0;
+  }
+}
+
 .rail {
   padding-bottom: 56px;
 

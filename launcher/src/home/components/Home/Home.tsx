@@ -29,6 +29,7 @@ export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
   const appsEndOffset = useStoreSelector(env.state, (state) => state.appsEndOffset);
   const draft = useStoreSelector(env.state, (state) => state.draft);
   const scroll = useStoreSelector(env.state, (state) => state.scroll);
+  const idle = useStoreSelector(env.state, (state) => state.idle);
   const { apps, inputs, items, ready } = useStore(env.inventory);
   const definition = getHomeLayout(settings.homeLayout);
   const { ProgrammeFeature, Sections, rootClass, showProgrammeDetails } = getHomeLayoutView(settings.homeLayout);
@@ -115,6 +116,7 @@ export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
       class={onHome && rootClass ? styles.home + " " + rootClass : styles.home}
       data-home
       data-layout={settings.homeLayout}
+      data-idle={idle ? "true" : "false"}
       data-scroll-mode={scrollMode}
       data-expanded={settings.clockLayout === "custom" ? "true" : "false"}
     >

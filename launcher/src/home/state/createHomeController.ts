@@ -1,15 +1,15 @@
 import { getAppGridColumns } from "../../shared/apps/appCardSizes";
+import type { HomeLayoutDefinition } from "../../shared/homeLayout";
 import { getHomeLayout, usesHomeAppRail } from "../../shared/homeLayout";
 import { createInputScope } from "../../shared/input/createInputScope";
 import { focusControl } from "../../shared/navigation/focusControl";
 import { createStore } from "../../shared/state/createStore";
-import { ADD_APPS_KEY, INPUT_KEY_PREFIX } from "../homeControls";
+import { ADD_APPS_KEY, INPUT_KEY_PREFIX, LAYOUT_TOGGLE_KEY } from "../homeControls";
 import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types";
 
 import { revealHorizontalItem } from "./horizontalScroll";
 
-const HEADER_KEYS = ["gear", "samsung-home-shortcut", "home-tab", "apps-tab"] as const;
-const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "apps-tab", "gear", "samsung-home-shortcut"] as const;
+const TAB_KEYS = ["home-tab", "apps-tab"] as const;
 // Reserve 16px for the focus outline beyond the 112px top and 80px bottom fades.
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;
@@ -25,6 +25,16 @@ const APP_MENU_CHOICES = {
 } as const;
 
 type Rows = readonly (readonly string[])[];
+
+// Matches the header's rendered shortcuts: Settings, then the Samsung Home shortcut and the layout toggle when shown.
+const getHeaderKeys = (clockFirst: boolean, layout: HomeLayoutDefinition): readonly string[] => {
+  const shortcuts = [
+    "gear",
+    ...(layout.shortcuts === "all" ? ["samsung-home-shortcut"] : []),
+    ...(layout.toggleTo ? [LAYOUT_TOGGLE_KEY] : []),
+  ];
+  return clockFirst ? [...TAB_KEYS, ...shortcuts] : [...shortcuts, ...TAB_KEYS];
+};
 
 const getSelectedKey = (rows: Rows, selected: string, started: boolean) => {
   const first = rows[1]?.[0];
@@ -212,7 +222,8 @@ export const createHomeController = (
       all.slice(index * rowLength, (index + 1) * rowLength),
     );
     const clockFirst = preferences.clockPosition === "start";
-    const allRows: (readonly string[])[] = [clockFirst ? CLOCK_FIRST_HEADER_KEYS : HEADER_KEYS];
+    const layout = getHomeLayout(preferences.homeLayout);
+    const allRows: (readonly string[])[] = [getHeaderKeys(clockFirst, layout)];
     if (page === "apps") {
       allRows.push(...appRows);
       if (appKeys.length) {
@@ -224,7 +235,6 @@ export const createHomeController = (
     const continueRows =
       preferences.continueWatching && items.length ? [items.map((item) => "continue:" + item.key)] : [];
     const inputRows = inputs.length ? [inputs.map(sourceKey)] : [];
-    const layout = getHomeLayout(preferences.homeLayout);
     const sectionRows = { apps: appRows, continueWatching: continueRows, inputs: inputRows };
     for (const section of [...layout.main, ...layout.belowFold]) {
       allRows.push(...sectionRows[section]);
@@ -357,6 +367,11 @@ export const createHomeController = (
       } else {
         runtime.homewatch.useSamsungHome();
       }
+    } else if (key === LAYOUT_TOGGLE_KEY) {
+      const { toggleTo } = getHomeLayout(settings.getSnapshot().homeLayout);
+      if (toggleTo) {
+        settings.update({ homeLayout: toggleTo });
+      }
     } else if (key === "home-tab" || key === "apps-tab") {
       showPage(key === "home-tab" ? "home" : "apps");
     } else if (key === "back-to-top") {
@@ -420,13 +435,14 @@ export const createHomeController = (
     focus();
   };
   const K = runtime.config.KEY;
+  const navigationKeys = [K.LEFT, K.RIGHT, K.UP, K.DOWN, K.BACK, K.ESC, K.ENTER];
   const keydown = (code: number, event: Pick<KeyboardEvent, "preventDefault">) =>
     transaction(() => {
       const current = state.getSnapshot();
       // Rows run right to left in RTL languages, so Left moves to the next item there.
       const rtl = window.document?.documentElement.dir === "rtl";
       const delta = code === K.UP || (code === K.LEFT && !rtl) || (code === K.RIGHT && rtl) ? -1 : 1;
-      if (![K.LEFT, K.RIGHT, K.UP, K.DOWN, K.BACK, K.ESC, K.ENTER].includes(code)) {
+      if (!navigationKeys.includes(code)) {
         return;
       }
       event.preventDefault();
@@ -512,7 +528,14 @@ export const createHomeController = (
     onCancel: cancelPress,
     handle({ code, nativeEvent, phase }) {
       if (phase === "down") {
+        const { idle, page } = state.getSnapshot();
         wake();
+        // In a resting layout the first navigation key only reveals Home, so it cannot open an app by accident.
+        const resting = page === "home" && getHomeLayout(settings.getSnapshot().homeLayout).restWhenIdle;
+        if (idle && resting && navigationKeys.includes(code)) {
+          nativeEvent.preventDefault();
+          return "native";
+        }
         keydown(code, nativeEvent);
       } else {
         keyup(code);
