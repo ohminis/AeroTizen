@@ -13,11 +13,18 @@
 }
 
 /* The status keeps its share of the header row so the tabs stay centred. */
-.staged > [data-clock-container] {
+.centre > [data-clock-container] {
   position: absolute;
   top: 250px;
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
+}
+
+/* Ominis Aura stages its clock in the top-start corner of the screen, above the header row. */
+.corner > [data-clock-container] {
+  position: absolute;
+  top: 44px;
+  left: 112px;
 }

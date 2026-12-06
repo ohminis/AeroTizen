@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-preact";
 
-import { usesHomeAppRail } from "../../../shared/homeLayout";
+import { getHomeColumns, usesHomeAppRail } from "../../../shared/homeLayout";
 import { useStore } from "../../../shared/hooks/useStore";
 import { useTranslation } from "../../../shared/i18n/useTranslation";
 import { Icon } from "../../../shared/icons/Icon/Icon";
@@ -19,7 +19,7 @@ export const ReorderControls = ({ env, id }: { env: HomeEnvironment; id: string 
   const settings = useStore(env.settings);
   const ids = draft || settings.home;
   const index = ids.indexOf(id);
-  const columns = settings.homeCardColumns;
+  const columns = getHomeColumns(settings);
   const grid = !usesHomeAppRail(settings);
   const allowed = {
     left: language === "ar" ? index < ids.length - 1 : index > 0,

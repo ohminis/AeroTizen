@@ -2,8 +2,8 @@ import type { Store } from "../shared/state/createStore";
 
 import type { SettingsValues, WeatherLocation } from "./preferences";
 
-// "standby" is the large centred clock that the StandBy Home layout stages over the screen.
-export type ClockLayout = "compact" | "standby" | SettingsValues["aeroClockStyle"];
+// "standby" is the large centred clock that Ominis stages over the screen; "aura" is Ominis Aura's corner clock.
+export type ClockLayout = "compact" | "standby" | "aura" | SettingsValues["aeroClockStyle"];
 
 export type SolarPhase = "" | "day" | "sunset" | "night";
 

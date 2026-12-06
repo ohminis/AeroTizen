@@ -81,6 +81,12 @@
     font-size: 28px;
     color: var(--muted);
   }
+
+  &[data-clock-layout="aura"] {
+    justify-content: flex-start;
+    margin-top: 18px;
+    font-size: 26px;
+  }
 }
 
 .icon {
@@ -119,5 +125,9 @@
 
   &[data-clock-layout="standby"] {
     text-align: center;
+  }
+
+  &[data-clock-layout="aura"] {
+    text-align: left;
   }
 }

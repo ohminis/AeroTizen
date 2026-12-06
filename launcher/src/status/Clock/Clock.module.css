@@ -238,6 +238,56 @@
   }
 }
 
+/* Ominis Aura: a mid-weight clock in the top corner, the date on a soft band that fades to the right. */
+.aura {
+  width: auto;
+  flex-basis: auto;
+  align-items: flex-start;
+  text-align: left;
+
+  .digits {
+    flex-direction: row;
+    align-items: baseline;
+    font-size: 128px;
+    font-weight: 300;
+    letter-spacing: -3px;
+    line-height: 1;
+  }
+
+  .hours::after {
+    content: ":";
+    margin-left: 1px;
+    margin-right: 3px;
+  }
+
+  .digit {
+    min-width: 0;
+  }
+
+  /* The 12-hour period only appears when the time format has one. */
+  .period {
+    margin-left: 8px;
+    font-size: 0.3em;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  .date {
+    margin: 22px 0 0 -48px;
+    padding: 14px 96px 14px 48px;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.12) 0,
+      rgba(255, 255, 255, 0.07) 60%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+}
+
 [dir="rtl"] .expanded {
   text-align: left;
 }

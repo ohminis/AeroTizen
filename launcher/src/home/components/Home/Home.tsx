@@ -1,7 +1,7 @@
 import { ArrowUp } from "lucide-preact";
 import { useLayoutEffect } from "preact/hooks";
 
-import { getHomeLayout, usesHomeAppRail } from "../../../shared/homeLayout";
+import { getHomeColumns, getHomeLayout, usesHomeAppRail } from "../../../shared/homeLayout";
 import { useStore, useStoreSelector } from "../../../shared/hooks/useStore";
 import { useTranslation } from "../../../shared/i18n/useTranslation";
 import { Icon } from "../../../shared/icons/Icon/Icon";
@@ -32,8 +32,19 @@ export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
   const idle = useStoreSelector(env.state, (state) => state.idle);
   const { apps, inputs, items, ready } = useStore(env.inventory);
   const definition = getHomeLayout(settings.homeLayout);
-  const { ProgrammeFeature, Sections, rootClass, showProgrammeDetails } = getHomeLayoutView(settings.homeLayout);
+  const { ProgrammeFeature, Sections, darkBackdrop, rootClass, showProgrammeDetails } = getHomeLayoutView(
+    settings.homeLayout,
+  );
   const onHome = page === "home";
+  // Ominis Noir's black backdrop replaces the wallpaper on Home, so a light wallpaper must not darken the text.
+  const ownDarkBackdrop = onHome && !!darkBackdrop;
+  useLayoutEffect(() => {
+    if (!ownDarkBackdrop) {
+      return undefined;
+    }
+    onBackdropVisibilityChange(true);
+    return () => onBackdropVisibilityChange(false);
+  }, [ownDarkBackdrop, onBackdropVisibilityChange]);
   const scrollMode = onHome ? definition.scroll : "offset";
   const home = draft || (settings.homeInitialized ? settings.home : [env.runtime.config.FIREPLACE_ID]);
   const visibleHome = home.filter(
@@ -46,7 +57,15 @@ export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
     inputs.length > 0 &&
     !showContinueWatching &&
     visibleHome.length > 0 &&
-    (usesHomeAppRail(settings) || visibleHome.length <= settings.homeCardColumns);
+    (usesHomeAppRail(settings) || visibleHome.length <= getHomeColumns(settings));
+  // Layouts with fixed columns size their dock from these: a short dock stays centred, wrapped rows sit below the fold.
+  const homeColumns = getHomeColumns(settings);
+  const dockStyle = definition.homeColumns
+    ? {
+        "--home-dock-columns": String(Math.max(1, Math.min(visibleHome.length, homeColumns))),
+        "--home-dock-rows": String(Math.max(1, Math.ceil(visibleHome.length / homeColumns))),
+      }
+    : undefined;
   const atAppsEnd = page === "apps" && scroll === appsEndOffset;
   useLayoutEffect(() => {
     const viewport = env.viewport.current;
@@ -119,6 +138,7 @@ export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
       data-idle={idle ? "true" : "false"}
       data-scroll-mode={scrollMode}
       data-expanded={settings.clockLayout === "custom" ? "true" : "false"}
+      style={dockStyle}
     >
       {ProgrammeFeature && showContinueWatching && (
         <ProgrammeFeature env={env} items={items} onBackdropVisibilityChange={onBackdropVisibilityChange} />

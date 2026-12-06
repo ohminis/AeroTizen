@@ -14,11 +14,12 @@ y con [`CLAUDE.md`](../CLAUDE.md).
 
 ## Ramas
 
-| Rama           | Qué tiene                                                                                                                                                                                                                                                          | Estado                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| `main`         | Copia exacta de `helalaou/AeroTizen`                                                                                                                                                                                                                               | Solo se actualiza desde `upstream` |
-| `mi-tv`        | Diseños **Ominis** (id `standby`: hora grande, fecha y clima, dock de apps) y **Ominis Noir** (id `rest`: fondo negro con solo reloj y clima hasta tocar el control). En ambos el encabezado se oculta tras 8 s y solo muestra engranaje y botón ☀/☾ para alternar | Instalada en la tele               |
-| `mi-tv-reposo` | Iteración de Ominis Noir, ya integrada a `mi-tv`                                                                                                                                                                                                                   | Integrada (se puede borrar)        |
+| Rama           | Qué tiene                                                                                                                                                                                                                                                                  | Estado                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `main`         | Copia exacta de `helalaou/AeroTizen`                                                                                                                                                                                                                                       | Solo se actualiza desde `upstream` |
+| `mi-tv`        | Diseños **Ominis** (id `standby`: hora grande, fecha y clima, dock de apps) y **Ominis Noir** (id `rest`: fondo negro con solo reloj y clima hasta tocar el control). En ambos el encabezado se oculta tras 8 s y solo muestra engranaje y botón ☀/☾ para alternar         | Instalada en la tele               |
+| `mi-tv-aura`   | Diseño **Ominis Aura** (id `aura`): reloj arriba a la izquierda con la fecha sobre una franja, ajustes y Noir como íconos en una cápsula igual a la de las pestañas, y una fila de 6 íconos redondos abajo; si hay más apps, siguen en filas debajo, que aparecen al bajar | En desarrollo, sin instalar        |
+| `mi-tv-reposo` | Iteración de Ominis Noir, ya integrada a `mi-tv`                                                                                                                                                                                                                           | Integrada (se puede borrar)        |
 
 Para lanzar una mejora: `git switch mi-tv; git merge <rama-de-mejora>; git push`.
 
@@ -41,6 +42,8 @@ navegador, así que un navegador nuevo arranca en el diseño Estándar.
 
 ## Ideas pendientes
 
+- Ominis Aura: probar en la tele cómo quedan los logos recortados en círculo (Prime Video y Disney+ pueden
+  cortarse en los costados). Si pasa, achicar la imagen dentro del círculo y rellenar con el color de la marca.
 - Probar Ominis Noir en la tele real (sobre todo el fondo negro y los 8 s de inactividad).
 - Fondo propio de Reposo: hoy es negro; más adelante, otros fondos.
 - Tipografía: el reloj ya pide `SamsungOne`, que la tele trae instalada; en la PC se ve con una fuente de
@@ -55,6 +58,12 @@ navegador, así que un navegador nuevo arranca en el diseño Estándar.
 - **El reloj grande vuelve al encabezado** al bajar a las entradas HDMI, para no tapar el dock.
 - **Sin atajo a Samsung Home ni ícono de red** en Ominis y Ominis Noir: el home de Samsung queda en Estándar y Cinema.
 - **Ominis Noir en rama aparte**, para probarlo sin frenar Ominis. Las ramas de mejora son iteraciones: al lanzarlas se integran a `mi-tv` (merge), no quedan como versiones paralelas.
+- **Ominis Aura con 6 columnas fijas:** no depende del ajuste de tamaño; las apps de más pasan a filas de abajo, que
+  quedan debajo del borde hasta bajar con el control. El "AM/PM" solo aparece con el formato de 12 horas.
+- **Atajos de Aura solo con íconos,** en una cápsula del mismo vidrio, alto y foco que Home/All apps, para que el
+  encabezado tenga un solo lenguaje (se descartaron las píldoras con texto).
+- **Noir vuelve al diseño de origen:** el botón ☀ de Noir vuelve a Ominis o a Ominis Aura, según desde cuál se
+  entró (ajuste `restReturnLayout`).
 - **Nombres:** Ominis (antes StandBy/Ohm) y Ominis Noir; los ids internos siguen siendo `standby` y `rest`.
 
 ## Archivos importantes en la PC (fuera de este repo, no subir)

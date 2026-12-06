@@ -1,0 +1,41 @@
+.home {
+  --aura-dock-card-size: 184px;
+  --aura-dock-column-gap: 56px;
+  /* Wider than the bottom margin, so wrapped rows stay fully below the fold. */
+  --aura-dock-row-gap: 128px;
+  --aura-dock-bottom: 104px;
+
+  position: relative;
+
+  [data-home-content] {
+    padding-top: 0;
+  }
+
+  [data-app-grid][data-page="home"] {
+    --app-card-size: var(--aura-dock-card-size);
+    --app-column-gap: var(--aura-dock-column-gap);
+    --home-card-radius: 50%;
+    /* Keeps the selection check inside the circle rather than in a clipped corner. */
+    --home-card-selection-offset: 34px;
+    --home-card-focus-transform: scale(1.08);
+    --home-card-focus-shadow: 0 0 0 5px #fff, 0 16px 36px rgba(0, 0, 0, 0.35);
+    --home-card-focus-shadow-top: var(--home-card-focus-shadow);
+
+    /* Home sets the column count from the dock size, so a short dock stays centred. */
+    grid-template-columns: repeat(var(--home-dock-columns, 6), var(--app-card-size));
+    grid-row-gap: var(--aura-dock-row-gap);
+    margin-top: 0;
+  }
+}
+
+.rail {
+  padding-bottom: var(--aura-dock-bottom);
+
+  /* The first row rests at the bottom edge; wrapped rows stay below the fold until focus moves down. */
+  &:first-child {
+    min-height: calc(100% + (var(--home-dock-rows, 1) - 1) * (var(--aura-dock-card-size) + var(--aura-dock-row-gap)));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+}

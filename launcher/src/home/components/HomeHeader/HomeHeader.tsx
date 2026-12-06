@@ -1,4 +1,5 @@
 import { House, Moon, Settings, Sun } from "lucide-preact";
+import type { ComponentChildren } from "preact";
 
 import { getHomeLayout } from "../../../shared/homeLayout";
 import { useStore, useStoreSelector } from "../../../shared/hooks/useStore";
@@ -13,6 +14,16 @@ import { HomeControl } from "../HomeControl/HomeControl";
 
 import styles from "./HomeHeader.module.css";
 
+// The capsule is the focus indicator's host, so it wraps the indicator and the controls together.
+const wrapShortcuts = (grouped: boolean, children: ComponentChildren) =>
+  grouped ? (
+    <div class={styles.shortcutGroup} data-header-shortcut-group>
+      {children}
+    </div>
+  ) : (
+    children
+  );
+
 export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
   const { t } = useTranslation();
   const page = useStoreSelector(env.state, (state) => state.page);
@@ -25,7 +36,9 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
   const layout = getHomeLayout(settings.homeLayout);
   const stage = page === "home" && layout.clockStage;
   // Clock-first layouts stage a large clock over Home; it returns to the header once the inputs rail scrolls into view.
-  const clockStaged = stage && !inputFocused;
+  const clockStaged = stage && !inputFocused ? layout.clockStage : null;
+  // Beside a corner clock, the shortcuts share one glass capsule that matches the tabs.
+  const grouped = stage === "corner";
   // They also fade the header controls out while the remote is idle; the staged clock stays.
   const chromeHidden = stage && idle;
   return (
@@ -35,45 +48,55 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
       data-expanded={settings.clockLayout === "custom" ? "true" : "false"}
       data-clock-position={settings.clockPosition}
       data-chrome={chromeHidden ? "hidden" : "shown"}
+      data-clock-stage={stage ? layout.clockStage : "none"}
       aria-hidden={!active}
     >
       <div class={styles.shortcuts} data-header-shortcuts>
-        <HeaderFocusIndicator key={settings.clockPosition} env={env} theme={settings.theme} />
-        <HomeControl
-          env={env}
-          id="gear"
-          controlKey="gear"
-          className={styles.shortcut}
-          preserveSelection
-          title={settingsTitle}
-        >
-          <Icon icon={Settings} />
-          {unread && <span class={styles.notice} data-home-update-notice aria-hidden="true" />}
-        </HomeControl>
-        {layout.shortcuts === "all" && (
-          <HomeControl
-            env={env}
-            id="samsung-home-shortcut"
-            controlKey="samsung-home-shortcut"
-            className={styles.shortcut + " " + styles.nativeShortcut}
-            title={t("common.samsungHome")}
-          >
-            <Icon icon={House} />
-          </HomeControl>
+        {wrapShortcuts(
+          grouped,
+          <>
+            <HeaderFocusIndicator
+              key={settings.clockPosition + ":" + String(grouped)}
+              env={env}
+              theme={settings.theme}
+            />
+            <HomeControl
+              env={env}
+              id="gear"
+              controlKey="gear"
+              className={styles.shortcut}
+              preserveSelection
+              title={settingsTitle}
+            >
+              <Icon icon={Settings} />
+              {unread && <span class={styles.notice} data-home-update-notice aria-hidden="true" />}
+            </HomeControl>
+            {layout.shortcuts === "all" && (
+              <HomeControl
+                env={env}
+                id="samsung-home-shortcut"
+                controlKey="samsung-home-shortcut"
+                className={styles.shortcut + " " + styles.nativeShortcut}
+                title={t("common.samsungHome")}
+              >
+                <Icon icon={House} />
+              </HomeControl>
+            )}
+            {layout.toggleTo && (
+              <HomeControl
+                env={env}
+                id={LAYOUT_TOGGLE_KEY}
+                controlKey={LAYOUT_TOGGLE_KEY}
+                className={styles.shortcut}
+                preserveSelection
+                title={t("home.toggleClockLayout")}
+              >
+                <Icon icon={layout.toggleTo === "rest" ? Moon : Sun} />
+              </HomeControl>
+            )}
+            {layout.shortcuts === "all" && <NetworkStatus status={env.status} />}
+          </>,
         )}
-        {layout.toggleTo && (
-          <HomeControl
-            env={env}
-            id={LAYOUT_TOGGLE_KEY}
-            controlKey={LAYOUT_TOGGLE_KEY}
-            className={styles.shortcut}
-            preserveSelection
-            title={t("home.toggleClockLayout")}
-          >
-            <Icon icon={layout.toggleTo === "rest" ? Moon : Sun} />
-          </HomeControl>
-        )}
-        {layout.shortcuts === "all" && <NetworkStatus status={env.status} />}
       </div>
       <nav class={styles.tabs} data-header-tabs aria-label={t("home.views")}>
         <HeaderFocusIndicator env={env} group="tabs" theme={settings.theme} />

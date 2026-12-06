@@ -4,6 +4,7 @@ import { expect, test, vi } from "vitest";
 import type { ClockService } from "../../contracts/launcher";
 import type { SettingsDefaults, TimeFormat } from "../../contracts/preferences";
 import { createSettingsService } from "../../services/createSettingsService";
+import type { ClockStage } from "../../shared/homeLayout";
 import { createTestStatus } from "../../test/createTestStatus";
 import { renderWithEnglish } from "../../test/renderWithEnglish";
 
@@ -18,7 +19,7 @@ const samples = [
   { format: "12", text: "오후 2:05", hour: "2", minute: "05", dayPeriod: "오후" },
 ] satisfies { format: TimeFormat; text: string; hour: string; minute: string; dayPeriod: string }[];
 
-const renderHeader = (defaults: Partial<SettingsDefaults>, sample = samples[0], staged = false) => {
+const renderHeader = (defaults: Partial<SettingsDefaults>, sample = samples[0], staged: ClockStage | null = null) => {
   const { format, text, hour, minute, dayPeriod } = sample;
   const status = createTestStatus(timestamp);
   const clock: ClockService = {
@@ -58,11 +59,18 @@ test.each(samples)("keeps the localized time label and fields for $format-hour t
 });
 
 test("a staged status shows the StandBy clock whatever the saved clock layout", () => {
-  const { container } = renderHeader({ clockLayout: "classic", dateFormat: "iso" }, samples[0], true);
+  const { container } = renderHeader({ clockLayout: "classic", dateFormat: "iso" }, samples[0], "centre");
 
   expect(container.querySelector("[data-header-status]")?.getAttribute("data-staged")).toBe("true");
   expect(container.querySelector('[data-clock="expanded"]')?.getAttribute("data-clock-layout")).toBe("standby");
   expect(container.querySelector("#time")).toBeNull();
+});
+
+test("a corner-staged status shows the Ominis Aura clock, with the period only in 12-hour time", () => {
+  const { container } = renderHeader({ clockLayout: "classic", dateFormat: "iso" }, samples[1], "corner");
+
+  expect(container.querySelector('[data-clock="expanded"]')?.getAttribute("data-clock-layout")).toBe("aura");
+  expect(container.querySelector('[data-clock-part="minutes"]')?.textContent).toBe("05 오후");
 });
 
 test("hidden time and date do no formatting, and re-enabling them uses the current tick", async () => {

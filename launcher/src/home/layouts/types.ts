@@ -16,6 +16,8 @@ interface ProgrammeFeatureProps {
 }
 
 export interface HomeLayoutView {
+  // The layout covers the wallpaper with its own dark backdrop, so text stays light even over a light wallpaper.
+  readonly darkBackdrop?: boolean;
   readonly ProgrammeFeature?: ComponentType<ProgrammeFeatureProps>;
   readonly rootClass?: string;
   readonly Sections: ComponentType<HomeLayoutSectionsProps>;

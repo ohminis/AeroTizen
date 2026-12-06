@@ -254,6 +254,7 @@
   "appearance.cinemaLayout": "Кино",
   "appearance.standbyLayout": "Ominis",
   "appearance.restLayout": "Ominis Noir",
+  "appearance.auraLayout": "Ominis Aura",
   "home.toggleClockLayout": "Переключение между Ominis и Ominis Noir",
   "appearance.homeLayout": "Расположение приложений на главной",
   "appearance.grid": "Сетка",

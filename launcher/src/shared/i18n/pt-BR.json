@@ -254,6 +254,7 @@
   "appearance.cinemaLayout": "Cinema",
   "appearance.standbyLayout": "Ominis",
   "appearance.restLayout": "Ominis Noir",
+  "appearance.auraLayout": "Ominis Aura",
   "home.toggleClockLayout": "Alternar entre Ominis e Ominis Noir",
   "appearance.homeLayout": "Layout dos apps no início",
   "appearance.grid": "Grade",

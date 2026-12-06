@@ -184,3 +184,52 @@
     color: var(--header-tab-plate-text, var(--fg));
   }
 }
+
+/* Ominis Aura: the clock takes the top-start corner, so the shortcuts move to the end, in a capsule like the tabs. */
+.header[data-clock-stage="corner"] {
+  flex-direction: row-reverse;
+}
+
+[data-clock-stage="corner"] > .shortcuts {
+  justify-content: flex-end;
+  align-self: flex-start;
+  margin-top: calc(24px - var(--header-padding-top));
+}
+
+.shortcutGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 76px;
+  padding: 7px;
+  box-sizing: border-box;
+  border: 1px solid var(--header-tab-border);
+  border-radius: var(--header-tab-radius, 28px);
+  background: var(--header-tab-surface);
+  box-shadow: var(--header-tab-shadow);
+  isolation: var(--header-tab-isolation);
+
+  .shortcut {
+    width: 76px;
+    height: 60px;
+    flex: 0 0 76px;
+    margin-right: 0;
+    border-radius: var(--header-tab-plate-radius, 20px);
+    background: transparent;
+    box-shadow: none;
+    color: var(--header-tab-text);
+
+    &[data-focused="true"] {
+      color: var(--fg);
+    }
+
+    > svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  [data-header-focus="shortcuts"] {
+    border-radius: calc(var(--header-tab-plate-radius, 20px) - 1px);
+  }
+}

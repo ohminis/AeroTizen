@@ -1,6 +1,6 @@
 import { getAppGridColumns } from "../../shared/apps/appCardSizes";
 import type { HomeLayoutDefinition } from "../../shared/homeLayout";
-import { getHomeLayout, usesHomeAppRail } from "../../shared/homeLayout";
+import { getHomeColumns, getHomeLayout, usesHomeAppRail } from "../../shared/homeLayout";
 import { createInputScope } from "../../shared/input/createInputScope";
 import { focusControl } from "../../shared/navigation/focusControl";
 import { createStore } from "../../shared/state/createStore";
@@ -34,6 +34,20 @@ const getHeaderKeys = (clockFirst: boolean, layout: HomeLayoutDefinition): reado
     ...(layout.toggleTo ? [LAYOUT_TOGGLE_KEY] : []),
   ];
   return clockFirst ? [...TAB_KEYS, ...shortcuts] : [...shortcuts, ...TAB_KEYS];
+};
+
+// The height of the wrapped app grid rows after the focused one; the grid box ignores focus scaling.
+const appRowsBelow = (list: Rows, selected: string, node: HTMLElement) => {
+  const appRows = list.filter((row) => row[0]?.startsWith("app:"));
+  const index = appRows.findIndex((row) => row.includes(selected));
+  const grid = node.closest("[data-app-grid]");
+  if (index < 0 || appRows.length < 2 || !grid) {
+    return 0;
+  }
+  const style = getComputedStyle(grid);
+  const gap = parseFloat(style.getPropertyValue("grid-row-gap")) || 0;
+  const pitch = (grid.getBoundingClientRect().height + gap) / appRows.length;
+  return (appRows.length - 1 - index) * pitch;
 };
 
 const getSelectedKey = (rows: Rows, selected: string, started: boolean) => {
@@ -214,15 +228,17 @@ export const createHomeController = (
   const rows = () => {
     const preferences = settings.getSnapshot();
     const { page } = state.getSnapshot();
-    const columns = getAppGridColumns(preferences.homeCardColumns, page);
+    const columns =
+      page === "home" ? getHomeColumns(preferences) : getAppGridColumns(preferences.homeCardColumns, page);
     const appKeys = ids().map((id) => "app:" + id);
     const all = page === "apps" ? [ADD_APPS_KEY, ...appKeys] : appKeys;
     const rowLength = scrollApps() ? Math.max(1, all.length) : columns;
     const appRows = Array.from({ length: Math.ceil(all.length / rowLength) }, (_, index) =>
       all.slice(index * rowLength, (index + 1) * rowLength),
     );
-    const clockFirst = preferences.clockPosition === "start";
     const layout = getHomeLayout(preferences.homeLayout);
+    // A corner-staged clock also puts the shortcuts after the tabs, as the header shows them.
+    const clockFirst = preferences.clockPosition === "start" || (page === "home" && layout.clockStage === "corner");
     const allRows: (readonly string[])[] = [getHeaderKeys(clockFirst, layout)];
     if (page === "apps") {
       allRows.push(...appRows);
@@ -290,8 +306,12 @@ export const createHomeController = (
       if (viewport && !withinRow) {
         const anchor = node.closest("[data-home-scroll-anchor]");
         // Align the whole rail so focus scaling cannot move its resting position.
+        // A wrapped app grid keeps the focused row at the rail's resting place, with later rows below the fold.
         const offset = anchor
-          ? viewport.scrollTop + anchor.getBoundingClientRect().bottom - viewport.getBoundingClientRect().bottom
+          ? viewport.scrollTop +
+            anchor.getBoundingClientRect().bottom -
+            viewport.getBoundingClientRect().bottom -
+            appRowsBelow(list, selected, node)
           : 0;
         viewport.scrollTop = Math.max(0, Math.round(offset));
       }
@@ -368,9 +388,12 @@ export const createHomeController = (
         runtime.homewatch.useSamsungHome();
       }
     } else if (key === LAYOUT_TOGGLE_KEY) {
-      const { toggleTo } = getHomeLayout(settings.getSnapshot().homeLayout);
-      if (toggleTo) {
-        settings.update({ homeLayout: toggleTo });
+      const { homeLayout, restReturnLayout } = settings.getSnapshot();
+      const { toggleTo } = getHomeLayout(homeLayout);
+      if (toggleTo === "rest" && (homeLayout === "standby" || homeLayout === "aura")) {
+        settings.update({ homeLayout: "rest", restReturnLayout: homeLayout });
+      } else if (toggleTo === "previous") {
+        settings.update({ homeLayout: restReturnLayout });
       }
     } else if (key === "home-tab" || key === "apps-tab") {
       showPage(key === "home-tab" ? "home" : "apps");
@@ -460,7 +483,7 @@ export const createHomeController = (
         }
         const home = [...homeIds()];
         const from = home.indexOf(current.moving);
-        const step = code === K.UP || code === K.DOWN ? settings.getSnapshot().homeCardColumns : 1;
+        const step = code === K.UP || code === K.DOWN ? getHomeColumns(settings.getSnapshot()) : 1;
         const to = Math.max(0, Math.min(home.length - 1, from + delta * step));
         update({ draft: moveItem(home, from, to, current.moving) });
         focus();

@@ -10,6 +10,7 @@ export const DEFAULT_SETTINGS: SettingsDefaults = {
   homeCardColumns: 3,
   homeAppLayout: "grid",
   homeLayout: DEFAULT_HOME_LAYOUT,
+  restReturnLayout: "standby",
   background: "aurora",
   customColour: DEFAULT_CUSTOM_COLOUR,
   customGradient: DEFAULT_CUSTOM_GRADIENT,

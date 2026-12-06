@@ -1,4 +1,4 @@
-import type { HomeAppArrangement, HomeLayoutId } from "../shared/homeLayout";
+import type { HomeAppArrangement, HomeLayoutId, RestReturnLayoutId } from "../shared/homeLayout";
 import type { Store } from "../shared/state/createStore";
 
 export type TimeFormat = "12" | "24";
@@ -41,6 +41,8 @@ export interface SettingsValues {
   language: string;
   numerals: "latn" | "arab";
   performanceMode: boolean;
+  // The clock-first layout that Ominis Noir's toggle returns to.
+  restReturnLayout: RestReturnLayoutId;
   showContinueWatchingHeading: boolean;
   showDate: boolean;
   showInputsHeading: boolean;

@@ -15,6 +15,7 @@ export const standbyLayout: HomeLayoutView = {
 // Ominis Noir: the same screen over a black backdrop, showing only the clock and weather while idle.
 export const restLayout: HomeLayoutView = {
   Sections,
+  darkBackdrop: true,
   rootClass: styles.home + " " + styles.rest,
   showProgrammeDetails: false,
 };
